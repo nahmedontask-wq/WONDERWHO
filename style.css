@@ -1,0 +1,27 @@
+body {
+  background:#fce1e1;
+  color: #eeb2da;
+  font-family: "Tahoma";
+}
+
+.container {
+  width: 780px;
+  margin: 20px auto;
+  border: 5px ridge #ff8181f5;
+  background: #000;
+  padding: 15px;
+}
+
+h1 {
+  color: #ff00ff;
+  text-shadow: 2px 2px #000;
+}
+
+a {
+  color: #00ffff;
+  text-decoration: underline;
+}
+
+a:hover {
+  color: #ffcc00;
+}
