@@ -1,3 +1,201 @@
-<button onclick="alert('Hello!')">
-    Click Me
-</button>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Wonderwho Blog</title>
+
+<style>
+/* ===== BODY ===== */
+body {
+  margin: 0;
+  background: url("https://wallpapercave.com/wp/wp11871048.jpg") repeat;
+  font-family: "Comic Sans MS", cursive;
+  color: #00ffcc;
+}
+
+/* ===== LAYOUT ===== */
+.wrapper {
+  width: 900px;
+  margin: 20px auto;
+  display: flex;
+  gap: 10px;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 250px;
+  background: rgba(0,0,0,0.8);
+  border: 4px ridge #ff00ff;
+  padding: 10px;
+}
+
+.profile-pic {
+  width: 100%;
+  border: 3px solid #00ffcc;
+}
+
+.blink {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ===== MAIN ===== */
+.main {
+  flex: 1;
+  background: rgba(0,0,0,0.85);
+  border: 4px groove #00ffcc;
+  padding: 15px;
+}
+
+/* ===== HEADINGS ===== */
+h1 {
+  color: #ff00ff;
+  text-shadow: 2px 2px black, 0 0 10px #ff00ff;
+}
+
+h2 {
+  color: #ffff00;
+}
+
+/* ===== LINKS ===== */
+a {
+  color: #00ffff;
+}
+
+a:hover {
+  color: #ffcc00;
+}
+
+/* ===== BOXES ===== */
+.box {
+  border: 2px dashed #ff00ff;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+/* ===== BUTTONS ===== */
+.button {
+  background: linear-gradient(to bottom, #ffcc00, #ff6600);
+  border: 2px outset #fff;
+  padding: 5px;
+  cursor: pointer;
+}
+
+/* ===== MARQUEE STYLE ===== */
+.marquee {
+  background: black;
+  color: #00ffcc;
+  padding: 5px;
+  border-bottom: 3px solid #ff00ff;
+}
+
+/* ===== VISITOR COUNTER ===== */
+.counter {
+  font-size: 18px;
+  color: #ffcc00;
+}
+
+/* ===== GUESTBOOK ===== */
+input, textarea {
+  width: 100%;
+  margin: 5px 0;
+  background: black;
+  color: #00ffcc;
+  border: 2px solid #ff00ff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="marquee">
+<marquee>🔥 WELCOME TO MY PERSONAL BLOG - UNDER CONSTRUCTION SINCE 2003 🔥</marquee>
+</div>
+
+<div class="wrapper">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <img class="profile-pic" src="https://i.imgur.com/6VBx3io.png" />
+
+    <h2>★ Profile ★</h2>
+    <p><b>Name:</b> Neo Blogger</p>
+    <p><b>Status:</b> <span class="blink">Online</span></p>
+    <p><b>Mood:</b> vibing</p>
+
+    <div class="box">
+      <p class="counter">Visitors: <span id="counter">0</span></p>
+    </div>
+
+    <div class="box">
+      <p>🎵 Now Playing:</p>
+      <audio autoplay loop controls>
+        <source src="your-music.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+
+    <div class="box">
+      <p class="blink">UNDER CONSTRUCTION 🚧</p>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <h1>MY AWESOME BLOG</h1>
+
+    <div class="box">
+      <h2>📌 Latest Post</h2>
+      <p>Welcome to my 2000s-style webzone. Expect chaos, glitter text, and vibes.</p>
+    </div>
+
+    <div class="box">
+      <h2>💬 Shoutbox / Guestbook</h2>
+
+      <input id="name" placeholder="Your name">
+      <textarea id="msg" placeholder="Leave a message..."></textarea>
+      <button class="button" onclick="addMessage()">Sign Guestbook</button>
+
+      <div id="messages"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ===== VISITOR COUNTER =====
+let count = localStorage.getItem("visits") || 0;
+count++;
+localStorage.setItem("visits", count);
+document.getElementById("counter").innerText = count;
+
+// ===== GUESTBOOK =====
+let messages = JSON.parse(localStorage.getItem("guestbook") || "[]");
+
+function renderMessages() {
+  document.getElementById("messages").innerHTML =
+    messages.map(m => `<div class='box'><b>${m.name}</b>: ${m.text}</div>`).join("");
+}
+
+function addMessage() {
+  const name = document.getElementById("name").value;
+  const msg = document.getElementById("msg").value;
+
+  if (!name || !msg) return;
+
+  messages.push({ name, text: msg });
+  localStorage.setItem("guestbook", JSON.stringify(messages));
+
+  renderMessages();
+}
+
+renderMessages();
+</script>
+<p>
+    <a href="../index.html">Back Home</a>
+</p>
+</body>
+</html>
